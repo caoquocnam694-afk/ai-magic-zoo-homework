@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Magic Zoo - AI魔法动物园发音评测舱</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ["Arial Rounded MT Bold", "Microsoft YaHei", "system-ui", "sans-serif"],
+              body: ["Microsoft YaHei", "system-ui", "sans-serif"],
+            },
+            animation: {
+              floaty: "floaty 4s ease-in-out infinite",
+              pulseRing: "pulseRing 1.5s ease-out infinite",
+              pop: "pop 0.38s ease-out",
+              sparkle: "sparkle 1.2s ease-in-out infinite",
+            },
+            keyframes: {
+              floaty: {
+                "0%, 100%": { transform: "translateY(0)" },
+                "50%": { transform: "translateY(-10px)" },
+              },
+              pulseRing: {
+                "0%": { transform: "scale(0.78)", opacity: "0.7" },
+                "80%, 100%": { transform: "scale(1.7)", opacity: "0" },
+              },
+              pop: {
+                "0%": { transform: "scale(0.92)", opacity: "0" },
+                "100%": { transform: "scale(1)", opacity: "1" },
+              },
+              sparkle: {
+                "0%, 100%": { opacity: "0.45", transform: "rotate(-6deg) scale(1)" },
+                "50%": { opacity: "1", transform: "rotate(8deg) scale(1.08)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="min-h-screen overflow-x-hidden bg-emerald-950 font-body text-slate-900">
+    <main
+      class="relative flex min-h-screen flex-col bg-[radial-gradient(circle_at_18%_16%,#fef3c7_0_12%,transparent_24%),radial-gradient(circle_at_85%_8%,#bfdbfe_0_10%,transparent_22%),linear-gradient(135deg,#d9f99d_0%,#86efac_35%,#38bdf8_100%)] p-4 sm:p-6 lg:p-8"
+    >
+      <div class="pointer-events-none absolute inset-0 overflow-hidden">
+        <div class="absolute left-8 top-8 text-6xl opacity-80 animate-floaty">🦜</div>
+        <div class="absolute right-12 top-16 text-7xl opacity-80 animate-floaty" style="animation-delay: 0.8s">🐼</div>
+        <div class="absolute bottom-20 left-16 text-7xl opacity-80 animate-floaty" style="animation-delay: 1.2s">🐻</div>
+        <div class="absolute bottom-16 right-20 text-7xl opacity-80 animate-floaty" style="animation-delay: 0.4s">🐴</div>
+      </div>
+
+      <section class="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col gap-5">
+        <header class="flex flex-col gap-3 rounded-[2rem] border-4 border-white/60 bg-white/70 p-4 shadow-2xl backdrop-blur md:flex-row md:items-center md:justify-between">
+          <div>
+            <p class="text-lg font-black uppercase tracking-[0.25em] text-emerald-700">AI Magic Zoo</p>
+            <h1 class="font-display text-3xl font-black text-emerald-950 sm:text-5xl">AI魔法动物园发音评测舱</h1>
+            <p class="mt-2 text-base font-semibold text-slate-600 sm:text-lg">GitHub Pages 静态版 · 3秒不卡顿 Fallback</p>
+          </div>
+          <div id="supportBadge" class="rounded-3xl bg-emerald-600 px-5 py-3 text-center text-lg font-black text-white shadow-lg">
+            正在检测麦克风...
+          </div>
+        </header>
+
+        <section class="grid flex-1 gap-5 lg:grid-cols-[1.1fr_0.9fr]">
+          <div class="flex flex-col gap-5">
+            <div class="rounded-[2rem] border-4 border-white bg-white/85 p-5 shadow-2xl">
+              <div class="mb-4 flex items-center justify-between gap-3">
+                <p class="rounded-full bg-amber-300 px-4 py-2 text-lg font-black text-amber-950 shadow">今日探险口令</p>
+                <p id="modeLabel" class="rounded-full bg-sky-100 px-4 py-2 text-lg font-black text-sky-800">等待朗读</p>
+              </div>
+              <div class="flex min-h-[220px] items-center justify-center rounded-[1.5rem] bg-gradient-to-br from-emerald-50 to-amber-50 p-6 text-center shadow-inner">
+                <h2 id="targetText" class="font-display text-5xl font-black leading-tight text-emerald-950 sm:text-7xl lg:text-8xl">cat</h2>
+              </div>
+            </div>
+
+            <div class="rounded-[2rem] border-4 border-white bg-white/80 p-5 shadow-2xl">
+              <p class="mb-4 text-xl font-black text-slate-700">选择任务</p>
+              <div id="presetButtons" class="grid gap-3 sm:grid-cols-2"></div>
+            </div>
+          </div>
+
+          <aside class="flex flex-col gap-5">
+            <div class="relative flex flex-1 flex-col items-center justify-center rounded-[2rem] border-4 border-white bg-white/85 p-6 shadow-2xl">
+              <div id="listenRings" class="pointer-events-none absolute inset-0 hidden items-center justify-center">
+                <span class="absolute h-52 w-52 rounded-full bg-emerald-400/40 animate-pulseRing"></span>
+                <span class="absolute h-52 w-52 rounded-full bg-sky-400/35 animate-pulseRing" style="animation-delay: 0.35s"></span>
+              </div>
+              <button
+                id="micButton"
+                class="relative z-10 flex h-48 w-48 items-center justify-center rounded-full bg-gradient-to-br from-rose-500 to-orange-400 text-8xl shadow-[0_24px_0_#9f1239] transition active:translate-y-3 active:shadow-[0_10px_0_#9f1239] disabled:cursor-not-allowed disabled:grayscale"
+                aria-label="开始朗读"
+              >
+                🎙️
+              </button>
+              <p id="statusText" class="mt-8 text-center text-3xl font-black text-emerald-950">点击麦克风，开始探险！</p>
+              <p class="mt-3 text-center text-lg font-semibold text-slate-600">建议使用 Chrome / Edge，并允许麦克风权限。</p>
+            </div>
+
+            <div id="scoreCard" class="hidden rounded-[2rem] border-4 border-white bg-white/90 p-5 shadow-2xl animate-pop">
+              <div class="flex items-center justify-between gap-3">
+                <p class="text-xl font-black text-slate-700">本次得分</p>
+                <p id="scoreText" class="font-display text-6xl font-black text-emerald-600">0</p>
+              </div>
+              <div id="perfectBadge" class="mt-3 hidden rounded-2xl bg-gradient-to-r from-yellow-300 to-orange-300 p-3 text-center text-2xl font-black text-orange-950 shadow animate-sparkle">
+                魔法通关！100分！
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <section id="resultPanel" class="relative z-10 hidden rounded-[2rem] border-4 border-white bg-white/90 p-5 shadow-2xl animate-pop">
+          <div class="grid gap-4 lg:grid-cols-2">
+            <div class="rounded-3xl bg-emerald-50 p-4">
+              <p class="mb-2 text-lg font-black text-emerald-700">识别结果</p>
+              <div id="recognizedText" class="min-h-16 text-3xl font-black leading-snug text-slate-800">-</div>
+              <div id="diffHint" class="mt-3 text-lg font-bold text-slate-600"></div>
+            </div>
+            <div class="rounded-3xl bg-amber-50 p-4">
+              <p class="mb-2 text-lg font-black text-amber-700">神奇动物园长点评</p>
+              <div id="feedbackText" class="min-h-16 text-3xl font-black leading-snug text-slate-800">准备接收魔法点评...</div>
+              <p id="feedbackSource" class="mt-2 text-sm font-bold text-slate-500"></p>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

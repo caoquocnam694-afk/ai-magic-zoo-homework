@@ -1,0 +1,11 @@
+*.pdf
+*.ppt
+*.pptx
+*.doc
+*.docx
+outputs/
+tmp_pdf_pages/
+*.log
+node_modules/
+.DS_Store
+Thumbs.db
